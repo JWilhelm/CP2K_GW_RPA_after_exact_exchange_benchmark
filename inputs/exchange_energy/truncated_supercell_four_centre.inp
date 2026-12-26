@@ -1,0 +1,131 @@
+&GLOBAL
+  PRINT_LEVEL MEDIUM
+  PROJECT periodic-h2-k3-pbe0-admm-four-centre
+  RUN_TYPE ENERGY
+&END GLOBAL
+
+&FORCE_EVAL
+  METHOD Quickstep
+  &DFT
+    BASIS_SET_FILE_NAME REGTEST_BASIS
+    POTENTIAL_FILE_NAME GTH_POTENTIALS
+    SORT_BASIS EXP
+    &MGRID
+      CUTOFF 200
+      REL_CUTOFF 40
+    &END MGRID
+    &POISSON
+      PERIODIC XYZ
+      POISSON_SOLVER PERIODIC
+    &END POISSON
+    &QS
+      EPS_DEFAULT 1.0E-12
+      EPS_PGF_ORB 1.0E-12
+      METHOD GPW
+    &END QS
+    &SCF
+      ADDED_MOS -1
+      EPS_EIGVAL 1.0E-12
+      EPS_SCF 1.0E-7
+      MAX_SCF 100
+      SCF_GUESS ATOMIC
+      &MIXING
+        ALPHA 0.4
+        BETA 0.5
+        METHOD BROYDEN_MIXING
+        NBROYDEN 8
+      &END MIXING
+      &PRINT
+        &RESTART OFF
+        &END RESTART
+      &END PRINT
+    &END SCF
+    &XC
+      &HF
+        FRACTION 0.25
+        &SCREENING
+          EPS_SCHWARZ 1.0E-9
+          SCREEN_ON_INITIAL_P F
+        &END SCREENING
+        &INTERACTION_POTENTIAL
+          CUTOFF_RADIUS 1.5
+          POTENTIAL_TYPE TRUNCATED
+        &END INTERACTION_POTENTIAL
+      &END HF
+      &XC_FUNCTIONAL
+        &PBE
+          SCALE_C 1.0
+          SCALE_X 0.75
+        &END PBE
+      &END XC_FUNCTIONAL
+    &END XC
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC 9.0 9.0 9.0
+      PERIODIC XYZ
+    &END CELL
+    &COORD
+      H 3.63 4.0 4.0
+      H 4.37 4.0 4.0
+      H 3.63 4.0 7.0
+      H 4.37 4.0 7.0
+      H 3.63 4.0 10.0
+      H 4.37 4.0 10.0
+      H 3.63 7.0 4.0
+      H 4.37 7.0 4.0
+      H 3.63 7.0 7.0
+      H 4.37 7.0 7.0
+      H 3.63 7.0 10.0
+      H 4.37 7.0 10.0
+      H 3.63 10.0 4.0
+      H 4.37 10.0 4.0
+      H 3.63 10.0 7.0
+      H 4.37 10.0 7.0
+      H 3.63 10.0 10.0
+      H 4.37 10.0 10.0
+      H 6.63 4.0 4.0
+      H 7.37 4.0 4.0
+      H 6.63 4.0 7.0
+      H 7.37 4.0 7.0
+      H 6.63 4.0 10.0
+      H 7.37 4.0 10.0
+      H 6.63 7.0 4.0
+      H 7.37 7.0 4.0
+      H 6.63 7.0 7.0
+      H 7.37 7.0 7.0
+      H 6.63 7.0 10.0
+      H 7.37 7.0 10.0
+      H 6.63 10.0 4.0
+      H 7.37 10.0 4.0
+      H 6.63 10.0 7.0
+      H 7.37 10.0 7.0
+      H 6.63 10.0 10.0
+      H 7.37 10.0 10.0
+      H 9.629999999999999 4.0 4.0
+      H 10.370000000000001 4.0 4.0
+      H 9.629999999999999 4.0 7.0
+      H 10.370000000000001 4.0 7.0
+      H 9.629999999999999 4.0 10.0
+      H 10.370000000000001 4.0 10.0
+      H 9.629999999999999 7.0 4.0
+      H 10.370000000000001 7.0 4.0
+      H 9.629999999999999 7.0 7.0
+      H 10.370000000000001 7.0 7.0
+      H 9.629999999999999 7.0 10.0
+      H 10.370000000000001 7.0 10.0
+      H 9.629999999999999 10.0 4.0
+      H 10.370000000000001 10.0 4.0
+      H 9.629999999999999 10.0 7.0
+      H 10.370000000000001 10.0 7.0
+      H 9.629999999999999 10.0 10.0
+      H 10.370000000000001 10.0 10.0
+    &END COORD
+    &KIND H
+      BASIS_SET RIRS-KP-TEST
+      BASIS_SET RI_AUX RI-RIRS-KP-TEST
+      BASIS_SET AUX_FIT RIRS-KP-TEST
+      POTENTIAL GTH-PBE-q1
+    &END KIND
+  &END SUBSYS
+&END FORCE_EVAL

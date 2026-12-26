@@ -1,0 +1,120 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x7f4255e3fb2f in ???
+#0  0x7f4526a3fb2f in ???
+#0  0x7f3f9983fb2f in ???
+#1  0x7f42668e4239 in restart_kp_hfx_from_full_density
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+#2  0x7f42668e6f9e in compute_v_xc
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+#3  0x7f4266917657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+#4  0x7f42666fd0ef in __gw_MOD_run_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+#5  0x7f4266937470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+#6  0x7f42656eb7b3 in __qs_energy_utils_MOD_qs_energies_properties
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+#1  0x7f45375db239 in restart_kp_hfx_from_full_density
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+#7  0x7f42656e354a in __qs_energy_MOD_qs_energies
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+#2  0x7f45375ddf9e in compute_v_xc
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+#3  0x7f453760e657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+#4  0x7f45373f40ef in __gw_MOD_run_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+#5  0x7f453762e470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+#6  0x7f45363e27b3 in __qs_energy_utils_MOD_qs_energies_properties
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+#7  0x7f45363da54a in __qs_energy_MOD_qs_energies
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+#1  0x7f3faa2e5239 in restart_kp_hfx_from_full_density
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+#2  0x7f3faa2e7f9e in compute_v_xc
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+#3  0x7f3faa318657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+#4  0x7f3faa0fe0ef in __gw_MOD_run_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+#5  0x7f3faa338470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+#6  0x7f3fa90ec7b3 in __qs_energy_utils_MOD_qs_energies_properties
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+#8  0x7f426492220e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+#7  0x7f3fa90e454a in __qs_energy_MOD_qs_energies
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+#8  0x7f453561920e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+#9  0x7f42678fff1b in cp2k_run
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+#10  0x7f4267901984 in __cp2k_runs_MOD_run_input
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+#11  0x4041b6 in cp2k
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+#9  0x7f45385f6f1b in cp2k_run
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+#10  0x7f45385f8984 in __cp2k_runs_MOD_run_input
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+#11  0x4041b6 in cp2k
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+#8  0x7f3fa832320e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+#9  0x7f3fab300f1b in cp2k_run
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+#10  0x7f3fab302984 in __cp2k_runs_MOD_run_input
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+#11  0x4041b6 in cp2k
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+#0  0x7f1542a3fb2f in ???
+#1  0x7f1553550239 in restart_kp_hfx_from_full_density
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+#2  0x7f1553552f9e in compute_v_xc
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+#3  0x7f1553583657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+#4  0x7f15533690ef in __gw_MOD_run_gw
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+#5  0x7f15535a3470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+#6  0x7f15523577b3 in __qs_energy_utils_MOD_qs_energies_properties
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+#7  0x7f155234f54a in __qs_energy_MOD_qs_energies
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+#8  0x7f155158e20e in __force_env_methods_MOD_force_env_calc_energy_force
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+#9  0x7f155456bf1b in cp2k_run
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+#10  0x7f155456d984 in __cp2k_runs_MOD_run_input
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+#11  0x4041b6 in cp2k
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 1903528 on node login6 exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

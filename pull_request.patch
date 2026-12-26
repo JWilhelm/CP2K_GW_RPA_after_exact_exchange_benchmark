@@ -1,0 +1,404 @@
+diff --git a/src/bandstructure/gw_utils.F b/src/bandstructure/gw_utils.F
+index 7aed76f..26690b1 100644
+--- a/src/bandstructure/gw_utils.F
++++ b/src/bandstructure/gw_utils.F
+@@ -2623,6 +2623,8 @@ CONTAINS
+       INTEGER                                            :: i_img, i_spin, irep
+ 
+       DO irep = 1, SIZE(x_data, 1)
++         ! only HF%RI keeps an exchange matrix from the SCF; HF%RI_RS and four-centre exchange have no ri_data
++         IF (.NOT. ASSOCIATED(x_data(irep, 1)%ri_data)) CYCLE
+          DO i_img = 1, SIZE(x_data(irep, 1)%ri_data%ks_t, 2)
+             DO i_spin = 1, SIZE(x_data(irep, 1)%ri_data%ks_t, 1)
+                CALL dbt_clear(x_data(irep, 1)%ri_data%ks_t(i_spin, i_img))
+diff --git a/tests/QS/regtest-gw-realspace-kp/28_RIRS_G0W0_HSE06_RI_RS_periodic_H2.inp b/tests/QS/regtest-gw-realspace-kp/28_RIRS_G0W0_HSE06_RI_RS_periodic_H2.inp
+new file mode 100644
+index 0000000..083cd98
+--- /dev/null
++++ b/tests/QS/regtest-gw-realspace-kp/28_RIRS_G0W0_HSE06_RI_RS_periodic_H2.inp
+@@ -0,0 +1,114 @@
++&GLOBAL
++  PRINT_LEVEL MEDIUM
++  PROJECT periodic-h2-k3-hse06-ri-rs
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME REGTEST_BASIS
++    POTENTIAL_FILE_NAME GTH_POTENTIALS
++    SORT_BASIS EXP
++    &KPOINTS
++      PARALLEL_GROUP_SIZE -1
++      SCHEME MONKHORST-PACK 3 3 3
++    &END KPOINTS
++    &MGRID
++      CUTOFF 200
++      REL_CUTOFF 40
++    &END MGRID
++    &POISSON
++      PERIODIC XYZ
++      POISSON_SOLVER PERIODIC
++    &END POISSON
++    &QS
++      EPS_DEFAULT 1.0E-12
++      EPS_PGF_ORB 1.0E-12
++      METHOD GPW
++    &END QS
++    &SCF
++      ADDED_MOS -1
++      EPS_EIGVAL 1.0E-12
++      EPS_SCF 1.0E-7
++      MAX_SCF 100
++      SCF_GUESS ATOMIC
++      &MIXING
++        ALPHA 0.4
++        BETA 0.5
++        METHOD BROYDEN_MIXING
++        NBROYDEN 8
++      &END MIXING
++      &PRINT
++        &RESTART OFF
++        &END RESTART
++      &END PRINT
++    &END SCF
++    &XC
++      &HF
++        FRACTION 0.25
++        &INTERACTION_POTENTIAL
++          OMEGA 0.11
++          POTENTIAL_TYPE SHORTRANGE
++        &END INTERACTION_POTENTIAL
++        &RI_RS
++          EPS_FILTER 1.0E-10
++          &AUTO_RI
++            RI_AO_RATIO 3
++          &END AUTO_RI
++          &GRID_OPTIMIZATION
++            RS_AO_RATIO 8
++          &END GRID_OPTIMIZATION
++        &END RI_RS
++      &END HF
++      &XC_FUNCTIONAL
++        &PBE
++          SCALE_C 1.0
++          SCALE_X 0.0
++        &END PBE
++        &XWPBE
++          OMEGA 0.11
++          SCALE_X -0.25
++          SCALE_X0 1.0
++        &END XWPBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &PROPERTIES
++    &BANDSTRUCTURE
++      &BANDSTRUCTURE_PATH
++        NPOINTS 2
++        SPECIAL_POINT GAMMA 0 0 0
++        SPECIAL_POINT P 0 0.3333333333333333 0.3333333333333333
++      &END BANDSTRUCTURE_PATH
++      &GW
++        EPS_FILTER 1.0E-10
++        FREQ_MAX_FIT 27.211
++        NUM_TIME_FREQ_POINTS 12
++        &RI_RS
++          TIKHONOV 1.0E-8
++          &GRID_OPTIMIZATION
++            CUTOFF_ATOMIC_CLUSTER [angstrom] 2.5
++            MAX_ITER 20
++            RS_AO_RATIO 6
++          &END GRID_OPTIMIZATION
++        &END RI_RS
++      &END GW
++    &END BANDSTRUCTURE
++  &END PROPERTIES
++  &SUBSYS
++    &CELL
++      ABC 3.0 3.0 3.0
++      PERIODIC XYZ
++    &END CELL
++    &COORD
++      H 3.63 4.0 4.0
++      H 4.37 4.0 4.0
++    &END COORD
++    &KIND H
++      BASIS_SET RIRS-KP-TEST
++      BASIS_SET RI_AUX RI-RIRS-KP-TEST
++      POTENTIAL GTH-PBE-q1
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-gw-realspace-kp/29_RIRS_G0W0_PBE0_ADMM_four_centre_periodic_H2.inp b/tests/QS/regtest-gw-realspace-kp/29_RIRS_G0W0_PBE0_ADMM_four_centre_periodic_H2.inp
+new file mode 100644
+index 0000000..0e7f9bc
+--- /dev/null
++++ b/tests/QS/regtest-gw-realspace-kp/29_RIRS_G0W0_PBE0_ADMM_four_centre_periodic_H2.inp
+@@ -0,0 +1,105 @@
++&GLOBAL
++  PRINT_LEVEL MEDIUM
++  PROJECT periodic-h2-k3-pbe0-admm-four-centre
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME REGTEST_BASIS
++    POTENTIAL_FILE_NAME GTH_POTENTIALS
++    SORT_BASIS EXP
++    &AUXILIARY_DENSITY_MATRIX_METHOD
++      ADMM_TYPE ADMM2
++      EXCH_CORRECTION_FUNC PBEX
++    &END AUXILIARY_DENSITY_MATRIX_METHOD
++    &KPOINTS
++      PARALLEL_GROUP_SIZE -1
++      SCHEME MONKHORST-PACK 3 3 3
++    &END KPOINTS
++    &MGRID
++      CUTOFF 200
++      REL_CUTOFF 40
++    &END MGRID
++    &POISSON
++      PERIODIC XYZ
++      POISSON_SOLVER PERIODIC
++    &END POISSON
++    &QS
++      EPS_DEFAULT 1.0E-12
++      EPS_PGF_ORB 1.0E-12
++      METHOD GPW
++    &END QS
++    &SCF
++      ADDED_MOS -1
++      EPS_EIGVAL 1.0E-12
++      EPS_SCF 1.0E-7
++      MAX_SCF 100
++      SCF_GUESS ATOMIC
++      &MIXING
++        ALPHA 0.4
++        BETA 0.5
++        METHOD BROYDEN_MIXING
++        NBROYDEN 8
++      &END MIXING
++      &PRINT
++        &RESTART OFF
++        &END RESTART
++      &END PRINT
++    &END SCF
++    &XC
++      &HF
++        FRACTION 0.25
++        &INTERACTION_POTENTIAL
++          CUTOFF_RADIUS 1.5
++          POTENTIAL_TYPE TRUNCATED
++        &END INTERACTION_POTENTIAL
++      &END HF
++      &XC_FUNCTIONAL
++        &PBE
++          SCALE_C 1.0
++          SCALE_X 0.75
++        &END PBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &PROPERTIES
++    &BANDSTRUCTURE
++      &BANDSTRUCTURE_PATH
++        NPOINTS 2
++        SPECIAL_POINT GAMMA 0 0 0
++        SPECIAL_POINT P 0 0.3333333333333333 0.3333333333333333
++      &END BANDSTRUCTURE_PATH
++      &GW
++        EPS_FILTER 1.0E-10
++        FREQ_MAX_FIT 27.211
++        NUM_TIME_FREQ_POINTS 12
++        &RI_RS
++          TIKHONOV 1.0E-8
++          &GRID_OPTIMIZATION
++            CUTOFF_ATOMIC_CLUSTER [angstrom] 2.5
++            MAX_ITER 20
++            RS_AO_RATIO 6
++          &END GRID_OPTIMIZATION
++        &END RI_RS
++      &END GW
++    &END BANDSTRUCTURE
++  &END PROPERTIES
++  &SUBSYS
++    &CELL
++      ABC 3.0 3.0 3.0
++      PERIODIC XYZ
++    &END CELL
++    &COORD
++      H 3.63 4.0 4.0
++      H 4.37 4.0 4.0
++    &END COORD
++    &KIND H
++      BASIS_SET RIRS-KP-TEST
++      BASIS_SET RI_AUX RI-RIRS-KP-TEST
++      BASIS_SET AUX_FIT RIRS-KP-TEST
++      POTENTIAL GTH-PBE-q1
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml b/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
+index 09657d2..d32b88d 100644
+--- a/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
++++ b/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
+@@ -99,15 +99,27 @@
+ 
+ # Closed-shell H2Se on a shifted 2x2x2 mesh. The four pairs of opposite k-points share
+ # scalar Green functions before SOC is added to the SCF and G0W0 spectra.
+-"26_RIRS_G0W0_PBE_periodic_H2Se_SOC.inp" = [
++"26_RIRS_G0W0_PBE_periodic_H2Se_SOC.inp"             = [
+   {matcher = "E_SCF_SOC_gap", tol = 5e-04, ref = 8.982},
+   {matcher = "E_G0W0_direct_gap", tol = 5e-04, ref = 14.481},
+   {matcher = "E_G0W0_SOC_gap", tol = 5e-04, ref = 14.461}
+ ]
+ # 2D mesh of one point: V(q = 0) of the slab with all its eigenvalues, Γ-point model without neighbours
+-"27_RIRS_G0W0_PBE_2D_AUTO_RI_H2_k1.inp"  = [
++"27_RIRS_G0W0_PBE_2D_AUTO_RI_H2_k1.inp"              = [
+   {matcher = "Auto_RI_Size", tol = 1e-12, ref = 8},
+   {matcher = "E_G0W0_indirect_gap", tol = 1e-3, ref = 25.770},
+   {matcher = "E_G0W0_direct_gap", tol = 1e-3, ref = 26.028}
+ ]
++# G0W0 after an HSE06 SCF whose exchange is computed with HF%RI_RS; HF%RI gives a gap of 34.395 eV
++"28_RIRS_G0W0_HSE06_RI_RS_periodic_H2.inp"           = [
++  {matcher = "E_RIRS_HOMO", tol = 1e-3, ref = -10.408},
++  {matcher = "E_RIRS_LUMO", tol = 1e-3, ref = 23.986},
++  {matcher = "E_G0W0_direct_gap", tol = 1e-3, ref = 34.394}
++]
++# G0W0 after a PBE0 SCF with ADMM and four-centre exchange (neither HF%RI nor HF%RI_RS); HF%RI gives a gap of 34.398 eV
++"29_RIRS_G0W0_PBE0_ADMM_four_centre_periodic_H2.inp" = [
++  {matcher = "E_RIRS_HOMO", tol = 1e-3, ref = -10.406},
++  {matcher = "E_RIRS_LUMO", tol = 1e-3, ref = 23.991},
++  {matcher = "E_G0W0_direct_gap", tol = 1e-3, ref = 34.398}
++]
+ #EOF
+diff --git a/tests/QS/regtest-rpa-realspace-kp/12_RIRS_RPA_HSE06_RI_RS_periodic_H2.inp b/tests/QS/regtest-rpa-realspace-kp/12_RIRS_RPA_HSE06_RI_RS_periodic_H2.inp
+new file mode 100644
+index 0000000..33845dd
+--- /dev/null
++++ b/tests/QS/regtest-rpa-realspace-kp/12_RIRS_RPA_HSE06_RI_RS_periodic_H2.inp
+@@ -0,0 +1,106 @@
++&GLOBAL
++  PRINT_LEVEL MEDIUM
++  PROJECT periodic-h2-k3-hse06-ri-rs-rpa
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    BASIS_SET_FILE_NAME REGTEST_BASIS
++    POTENTIAL_FILE_NAME GTH_POTENTIALS
++    SORT_BASIS EXP
++    &KPOINTS
++      PARALLEL_GROUP_SIZE -1
++      SCHEME MONKHORST-PACK 3 3 3
++    &END KPOINTS
++    &MGRID
++      CUTOFF 200
++      REL_CUTOFF 40
++    &END MGRID
++    &POISSON
++      PERIODIC XYZ
++      POISSON_SOLVER PERIODIC
++    &END POISSON
++    &QS
++      EPS_DEFAULT 1.0E-12
++      EPS_PGF_ORB 1.0E-12
++      METHOD GPW
++    &END QS
++    &SCF
++      ADDED_MOS -1
++      EPS_EIGVAL 1.0E-12
++      EPS_SCF 1.0E-7
++      MAX_SCF 100
++      SCF_GUESS ATOMIC
++      &MIXING
++        ALPHA 0.4
++        BETA 0.5
++        METHOD BROYDEN_MIXING
++        NBROYDEN 8
++      &END MIXING
++      &PRINT
++        &RESTART OFF
++        &END RESTART
++      &END PRINT
++    &END SCF
++    &XC
++      &HF
++        FRACTION 0.25
++        &INTERACTION_POTENTIAL
++          OMEGA 0.11
++          POTENTIAL_TYPE SHORTRANGE
++        &END INTERACTION_POTENTIAL
++        &RI_RS
++          EPS_FILTER 1.0E-10
++          &AUTO_RI
++            RI_AO_RATIO 3
++          &END AUTO_RI
++          &GRID_OPTIMIZATION
++            RS_AO_RATIO 8
++          &END GRID_OPTIMIZATION
++        &END RI_RS
++      &END HF
++      &WF_CORRELATION
++        &RI_RS_RPA
++          EPS_FILTER 1.0E-10
++          NUM_TIME_FREQ_POINTS 6
++          &RI_RS
++            TIKHONOV 1.0E-8
++            &GRID_OPTIMIZATION
++              CUTOFF_ATOMIC_CLUSTER [angstrom] 2.5
++              MAX_ITER 20
++              RS_AO_RATIO 6
++            &END GRID_OPTIMIZATION
++          &END RI_RS
++        &END RI_RS_RPA
++      &END WF_CORRELATION
++      &XC_FUNCTIONAL
++        &PBE
++          SCALE_C 1.0
++          SCALE_X 0.0
++        &END PBE
++        &XWPBE
++          OMEGA 0.11
++          SCALE_X -0.25
++          SCALE_X0 1.0
++        &END XWPBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 3.0 3.0 3.0
++      PERIODIC XYZ
++    &END CELL
++    &COORD
++      H 3.63 4.0 4.0
++      H 4.37 4.0 4.0
++    &END COORD
++    &KIND H
++      BASIS_SET RIRS-KP-TEST
++      BASIS_SET RI_AUX RI-RIRS-KP-TEST
++      POTENTIAL GTH-PBE-q1
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml b/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
+index 7e50dd6..6c8a193 100644
+--- a/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
++++ b/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
+@@ -63,4 +63,9 @@
+   {matcher = "E_RIRS_RPA_EXX", tol = 1e-6, ref = -2.3712711116},
+   {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0556768071}
+ ]
++# RPA after an HSE06 SCF whose exchange is computed with HF%RI_RS; HF%RI gives E^EXX = -0.83321 and E_c = -0.04305 Ha
++"12_RIRS_RPA_HSE06_RI_RS_periodic_H2.inp"             = [
++  {matcher = "E_RIRS_RPA_EXX", tol = 1e-5, ref = -0.8332315795},
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-5, ref = -0.0430418540}
++]
+ #EOF
