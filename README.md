@@ -14,7 +14,7 @@ HSE06 starting point (PBE0 with ADMM for the four-centre test), GTH pseudopotent
 | H₂ in a 3 Å cell, finer RI-RS grid | G₀W₀ gap (eV) | segmentation fault | 23.651 | 23.654 | -3.0 | 3 |
 | H₂ in a 3 Å cell, finer RI-RS grid | RPA total energy (Ha) | segmentation fault | -0.937018 | -0.936998 | -0.5 | 1 |
 | hBN monolayer | G₀W₀ gap (eV) | segmentation fault | 8.146 | 8.140 | 6.0 | 16 |
-| hBN monolayer | RPA total energy (Ha) | segmentation fault | -12.868146 | still running |  | 14 |
+| hBN monolayer | RPA total energy (Ha) | segmentation fault | -12.868146 | -12.868316 | 4.6 | 14 |
 | Si | G₀W₀ gap (eV) | segmentation fault | 1.761 | not run |  | 28 |
 | Si | RPA total energy (Ha) | segmentation fault | -7.854624 | not run |  | 29 |
 | diamond | G₀W₀ gap (eV) | segmentation fault | 6.453 | not run |  | 260 |
