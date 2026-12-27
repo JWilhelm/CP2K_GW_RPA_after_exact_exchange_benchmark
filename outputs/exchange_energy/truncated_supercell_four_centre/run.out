@@ -20,11 +20,9 @@
 
   **** **** ******  **  PROGRAM STARTED AT               2026-12-26 21:31:39.947
  ***** ** ***  *** **   PROGRAM STARTED ON                                login6
- **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ **    ****   ******    PROGRAM STARTED BY                              <user>
  ***** **    ** ** **   PROGRAM PROCESS ID                               1930403
-  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
-                                           /81_gw_rirs_hfx_crash/runs/newafter/S
-                                           C_trunc
+  **** **  *******  **  PROGRAM STARTED IN <path>
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                      f2ad9d0
@@ -35,13 +33,10 @@
  CP2K| Program compiled on                                                login6
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
- CP2K| Program compiled in                      /tmp/eprop2d1_build_rirsx_before
- CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_h
- CP2K|                        fx_crash/runtime_newafter/cp2k.psmp
- CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_h
- CP2K|                        fx_crash/source/data
- CP2K| Input file name        /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_h
- CP2K|                        fx_crash/inp/SC_trunc.inp
+ CP2K| Program compiled in                      <path>
+ CP2K| Program executable     <path>
+ CP2K| Data directory path    <path>
+ CP2K| Input file name        <path>
 
  GLOBAL| Force Environment number                                              1
  GLOBAL| Basis set file name                                       REGTEST_BASIS
@@ -1079,8 +1074,6 @@
  -------------------------------------------------------------------------------
   **** **** ******  **  PROGRAM ENDED AT                 2026-12-26 21:31:41.626
  ***** ** ***  *** **   PROGRAM RAN ON                                    login6
- **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ **    ****   ******    PROGRAM RAN BY                                  <user>
  ***** **    ** ** **   PROGRAM PROCESS ID                               1930403
-  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
-                                           /81_gw_rirs_hfx_crash/runs/newafter/S
-                                           C_trunc
+  **** **  *******  **  PROGRAM STOPPED IN <path>

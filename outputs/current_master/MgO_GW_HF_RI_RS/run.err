@@ -17,103 +17,103 @@ Backtrace for this error:
 #0  0x7f6650a3fb2f in ???
 #0  0x7faa1443fb2f in ???
 #1  0x7f6661652239 in restart_kp_hfx_from_full_density
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+	at <cp2k>/src/bandstructure/gw_utils.F:2626
 #2  0x7f6661654f9e in compute_v_xc
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+	at <cp2k>/src/bandstructure/gw_utils.F:2556
 #3  0x7f6661685657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+	at <cp2k>/src/bandstructure/gw_utils.F:267
 #4  0x7f666146b0ef in __gw_MOD_run_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+	at <cp2k>/src/bandstructure/gw.F:66
 #5  0x7f66616a5470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+	at <cp2k>/src/bandstructure/post_scf_bandstructure_methods.F:55
 #6  0x7f66604597b3 in __qs_energy_utils_MOD_qs_energies_properties
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+	at <cp2k>/src/qs_energy_utils.F:214
 #7  0x7f666045154a in __qs_energy_MOD_qs_energies
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+	at <cp2k>/src/qs_energy.F:192
 #1  0x7faa24e9a239 in restart_kp_hfx_from_full_density
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+	at <cp2k>/src/bandstructure/gw_utils.F:2626
 #2  0x7faa24e9cf9e in compute_v_xc
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+	at <cp2k>/src/bandstructure/gw_utils.F:2556
 #3  0x7faa24ecd657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+	at <cp2k>/src/bandstructure/gw_utils.F:267
 #4  0x7faa24cb30ef in __gw_MOD_run_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+	at <cp2k>/src/bandstructure/gw.F:66
 #5  0x7faa24eed470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+	at <cp2k>/src/bandstructure/post_scf_bandstructure_methods.F:55
 #6  0x7faa23ca17b3 in __qs_energy_utils_MOD_qs_energies_properties
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+	at <cp2k>/src/qs_energy_utils.F:214
 #7  0x7faa23c9954a in __qs_energy_MOD_qs_energies
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+	at <cp2k>/src/qs_energy.F:192
 #8  0x7f665f69020e in __force_env_methods_MOD_force_env_calc_energy_force
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+	at <cp2k>/src/force_env_methods.F:288
 #9  0x7f666266df1b in cp2k_run
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+	at <cp2k>/src/start/cp2k_runs.F:346
 #10  0x7f666266f984 in __cp2k_runs_MOD_run_input
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+	at <cp2k>/src/start/cp2k_runs.F:969
 #8  0x7faa22ed820e in __force_env_methods_MOD_force_env_calc_energy_force
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+	at <cp2k>/src/force_env_methods.F:288
 #11  0x4041b6 in cp2k
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+	at <cp2k>/src/start/cp2k.F:408
 #12  0x4022ee in main
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+	at <cp2k>/src/start/cp2k.F:44
 #9  0x7faa25eb5f1b in cp2k_run
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+	at <cp2k>/src/start/cp2k_runs.F:346
 #10  0x7faa25eb7984 in __cp2k_runs_MOD_run_input
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+	at <cp2k>/src/start/cp2k_runs.F:969
 #11  0x4041b6 in cp2k
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+	at <cp2k>/src/start/cp2k.F:408
 #12  0x4022ee in main
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+	at <cp2k>/src/start/cp2k.F:44
 #0  0x7fd2d1a3fb2f in ???
 #1  0x7fd2e2589239 in restart_kp_hfx_from_full_density
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+	at <cp2k>/src/bandstructure/gw_utils.F:2626
 #2  0x7fd2e258bf9e in compute_v_xc
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+	at <cp2k>/src/bandstructure/gw_utils.F:2556
 #3  0x7fd2e25bc657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+	at <cp2k>/src/bandstructure/gw_utils.F:267
 #4  0x7fd2e23a20ef in __gw_MOD_run_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+	at <cp2k>/src/bandstructure/gw.F:66
 #5  0x7fd2e25dc470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+	at <cp2k>/src/bandstructure/post_scf_bandstructure_methods.F:55
 #6  0x7fd2e13907b3 in __qs_energy_utils_MOD_qs_energies_properties
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+	at <cp2k>/src/qs_energy_utils.F:214
 #7  0x7fd2e138854a in __qs_energy_MOD_qs_energies
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+	at <cp2k>/src/qs_energy.F:192
 #8  0x7fd2e05c720e in __force_env_methods_MOD_force_env_calc_energy_force
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+	at <cp2k>/src/force_env_methods.F:288
 #9  0x7fd2e35a4f1b in cp2k_run
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+	at <cp2k>/src/start/cp2k_runs.F:346
 #10  0x7fd2e35a6984 in __cp2k_runs_MOD_run_input
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+	at <cp2k>/src/start/cp2k_runs.F:969
 #11  0x4041b6 in cp2k
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+	at <cp2k>/src/start/cp2k.F:408
 #12  0x4022ee in main
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+	at <cp2k>/src/start/cp2k.F:44
 #0  0x7f934da3fb2f in ???
 #1  0x7f935e4e4239 in restart_kp_hfx_from_full_density
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2626
+	at <cp2k>/src/bandstructure/gw_utils.F:2626
 #2  0x7f935e4e6f9e in compute_v_xc
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:2556
+	at <cp2k>/src/bandstructure/gw_utils.F:2556
 #3  0x7f935e517657 in __gw_utils_MOD_create_and_init_bs_env_for_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw_utils.F:267
+	at <cp2k>/src/bandstructure/gw_utils.F:267
 #4  0x7f935e2fd0ef in __gw_MOD_run_gw
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/gw.F:66
+	at <cp2k>/src/bandstructure/gw.F:66
 #5  0x7f935e537470 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/bandstructure/post_scf_bandstructure_methods.F:55
+	at <cp2k>/src/bandstructure/post_scf_bandstructure_methods.F:55
 #6  0x7f935d2eb7b3 in __qs_energy_utils_MOD_qs_energies_properties
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy_utils.F:214
+	at <cp2k>/src/qs_energy_utils.F:214
 #7  0x7f935d2e354a in __qs_energy_MOD_qs_energies
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/qs_energy.F:192
+	at <cp2k>/src/qs_energy.F:192
 #8  0x7f935c52220e in __force_env_methods_MOD_force_env_calc_energy_force
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/force_env_methods.F:288
+	at <cp2k>/src/force_env_methods.F:288
 #9  0x7f935f4fff1b in cp2k_run
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:346
+	at <cp2k>/src/start/cp2k_runs.F:346
 #10  0x7f935f501984 in __cp2k_runs_MOD_run_input
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k_runs.F:969
+	at <cp2k>/src/start/cp2k_runs.F:969
 #11  0x4041b6 in cp2k
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:408
+	at <cp2k>/src/start/cp2k.F:408
 #12  0x4022ee in main
-	at /scratch/hpc-prf-dyncrys/eprop2d1_Jan/81_gw_rirs_hfx_crash/source/src/start/cp2k.F:44
+	at <cp2k>/src/start/cp2k.F:44
 --------------------------------------------------------------------------
 prterun noticed that process rank 2 with PID 1918227 on node login6 exited on
 signal 11 (Segmentation fault).

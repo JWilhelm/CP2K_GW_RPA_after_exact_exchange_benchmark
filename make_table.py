@@ -32,8 +32,8 @@ def cell(r, digits):
     return r if isinstance(r, str) else f"{r[0]:.{digits}f}"
 
 
-print("| Test | Quantity | Current CP2K master | This pull request | Reference, `&HF%RI` | Difference (meV) "
-      "| Run time (s) |\n|---|---|---|---|---|---:|---:|")
+print("| Test | Quantity | Current CP2K master | This pull request | Reference, `&HF%RI` | Difference (meV)"
+      "|\n|---|---|---|---|---|---:|")
 TESTS = [("H2", "", "H₂ in a 3 Å cell"), ("H2", "_fine", "H₂ in a 3 Å cell, finer RI-RS grid"), ("hBN", "", "hBN monolayer"),
          ("Si", "", "Si"), ("diamond", "", "diamond"), ("MgO", "", "MgO")]
 for name, grid, label in TESTS:
@@ -43,10 +43,28 @@ for name, grid, label in TESTS:
         digits, factor = (3, 1000) if method == "GW" else (6, 1000*HA)
         both = isinstance(after, tuple) and isinstance(ref, tuple)
         print(f"| {label} | {'G₀W₀ gap (eV)' if method == 'GW' else 'RPA total energy (Ha)'} | {cell(before, digits)} | {cell(after, digits)} "
-              f"| {cell(ref, digits)} | {f'{(after[0] - ref[0])*factor:.1f}' if both else ''} | {f'{after[1]:.0f}' if isinstance(after, tuple) else ''} |")
+              f"| {cell(ref, digits)} | {f'{(after[0] - ref[0])*factor:.1f}' if both else ''} |")
 
 # exchange from four-centre integrals (with ADMM) instead of &HF%RI_RS
 test = "H2_GW_ADMM_HF_four_centre"
 before, after, ref = read("current_master", test), read("this_pull_request", test), read("reference", "H2_GW_ADMM_HF_RI")
 print(f"| H₂ in a 3 Å cell, PBE0 with ADMM, four-centre integrals | G₀W₀ gap (eV) | {cell(before, 3)} | {cell(after, 3)} | {cell(ref, 3)} "
-      f"| {(after[0] - ref[0])*1000:.1f} | {after[1]:.0f} |")
+      f"| {(after[0] - ref[0])*1000:.1f} |")
+
+
+def gaps(version, test):
+    path = f"outputs/{version}/{test}/run.out"
+    if not os.path.exists(path):
+        return "not run | not run"
+    text = open(path, errors="replace").read()
+    return " | ".join(f"{value(text, f'{label} direct band gap (eV):'):.3f}" for label in ("SCF", "G0W0"))
+
+
+# band gap at Γ with k-point meshes that do not contain Γ, and with Γ-centred meshes
+print("\n| Test | Γ in the SCF mesh | SCF gap, only the crash fixed (eV) | G₀W₀ gap, only the crash fixed (eV) | SCF gap, this pull request (eV) "
+      "| G₀W₀ gap, this pull request (eV) |\n|---|---|---:|---:|---:|---:|")
+for test, label, gamma in [("MgO_4x4x4", "MgO, 4x4x4", "no"), ("MgO_4x4x4_with_Gamma", "MgO, 4x4x4", "yes"),
+                           ("Si_2x2x2", "Si, 2x2x2, small basis set", "no"), ("Si_2x2x2_ADMM", "Si, 2x2x2, small basis set, ADMM", "no"),
+                           ("Si_4x4x4", "Si, 4x4x4", "no"), ("Si_4x4x4_with_Gamma", "Si, 4x4x4", "yes"),
+                           ("hBN_8x8", "hBN monolayer, 8x8", "no"), ("hBN_8x8_with_Gamma", "hBN monolayer, 8x8", "yes")]:
+    print(f"| {label} | {gamma} | {gaps('crash_fixed_only', test + '_GW_HF_RI_RS')} | {gaps('this_pull_request', test + '_GW_HF_RI_RS')} |")
