@@ -1,0 +1,120 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x7f97fca3fadf in ???
+#0  0x7fe65943fadf in ???
+#0  0x7f3d3da3fadf in ???
+#0  0x7f185683fadf in ???
+#1  0x7fe66a225439 in restart_kp_hfx_from_full_density
+	at <path>/src/bandstructure/gw_utils.F:2626
+#2  0x7fe66a22819e in compute_v_xc
+	at <path>/src/bandstructure/gw_utils.F:2556
+#3  0x7fe66a258857 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at <path>/src/bandstructure/gw_utils.F:267
+#4  0x7fe66a03e2ef in __gw_MOD_run_gw
+	at <path>/src/bandstructure/gw.F:66
+#5  0x7fe66a278670 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at <path>/src/bandstructure/post_scf_bandstructure_methods.F:55
+#1  0x7f980d854439 in restart_kp_hfx_from_full_density
+	at <path>/src/bandstructure/gw_utils.F:2626
+#2  0x7f980d85719e in compute_v_xc
+	at <path>/src/bandstructure/gw_utils.F:2556
+#3  0x7f980d887857 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at <path>/src/bandstructure/gw_utils.F:267
+#4  0x7f980d66d2ef in __gw_MOD_run_gw
+	at <path>/src/bandstructure/gw.F:66
+#5  0x7f980d8a7670 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at <path>/src/bandstructure/post_scf_bandstructure_methods.F:55
+#1  0x7f3d4e7bc439 in restart_kp_hfx_from_full_density
+	at <path>/src/bandstructure/gw_utils.F:2626
+#2  0x7f3d4e7bf19e in compute_v_xc
+#6  0x7fe6690277f3 in __qs_energy_utils_MOD_qs_energies_properties
+	at <path>/src/qs_energy_utils.F:214
+	at <path>/src/bandstructure/gw_utils.F:2556
+#3  0x7f3d4e7ef857 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at <path>/src/bandstructure/gw_utils.F:267
+#1  0x7f18674a6439 in restart_kp_hfx_from_full_density
+	at <path>/src/bandstructure/gw_utils.F:2626
+#2  0x7f18674a919e in compute_v_xc
+	at <path>/src/bandstructure/gw_utils.F:2556
+#3  0x7f18674d9857 in __gw_utils_MOD_create_and_init_bs_env_for_gw
+	at <path>/src/bandstructure/gw_utils.F:267
+#7  0x7fe66901f58a in __qs_energy_MOD_qs_energies
+	at <path>/src/qs_energy.F:192
+#4  0x7f3d4e5d52ef in __gw_MOD_run_gw
+	at <path>/src/bandstructure/gw.F:66
+#5  0x7f3d4e80f670 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at <path>/src/bandstructure/post_scf_bandstructure_methods.F:55
+#4  0x7f18672bf2ef in __gw_MOD_run_gw
+	at <path>/src/bandstructure/gw.F:66
+#5  0x7f18674f9670 in __post_scf_bandstructure_methods_MOD_post_scf_bandstructure
+	at <path>/src/bandstructure/post_scf_bandstructure_methods.F:55
+#6  0x7f980c6567f3 in __qs_energy_utils_MOD_qs_energies_properties
+	at <path>/src/qs_energy_utils.F:214
+#7  0x7f980c64e58a in __qs_energy_MOD_qs_energies
+	at <path>/src/qs_energy.F:192
+#6  0x7f3d4d5be7f3 in __qs_energy_utils_MOD_qs_energies_properties
+	at <path>/src/qs_energy_utils.F:214
+#7  0x7f3d4d5b658a in __qs_energy_MOD_qs_energies
+	at <path>/src/qs_energy.F:192
+#6  0x7f18662a87f3 in __qs_energy_utils_MOD_qs_energies_properties
+	at <path>/src/qs_energy_utils.F:214
+#7  0x7f18662a058a in __qs_energy_MOD_qs_energies
+	at <path>/src/qs_energy.F:192
+#8  0x7fe66825e20e in __force_env_methods_MOD_force_env_calc_energy_force
+	at <path>/src/force_env_methods.F:288
+#8  0x7f980b88d20e in __force_env_methods_MOD_force_env_calc_energy_force
+	at <path>/src/force_env_methods.F:288
+#9  0x7fe66b24111b in cp2k_run
+	at <path>/src/start/cp2k_runs.F:346
+#10  0x7fe66b242b84 in __cp2k_runs_MOD_run_input
+	at <path>/src/start/cp2k_runs.F:969
+#8  0x7f3d4c7f520e in __force_env_methods_MOD_force_env_calc_energy_force
+	at <path>/src/force_env_methods.F:288
+#8  0x7f18654df20e in __force_env_methods_MOD_force_env_calc_energy_force
+	at <path>/src/force_env_methods.F:288
+#9  0x7f980e87011b in cp2k_run
+	at <path>/src/start/cp2k_runs.F:346
+#10  0x7f980e871b84 in __cp2k_runs_MOD_run_input
+	at <path>/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at <path>/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at <path>/src/start/cp2k.F:44
+#9  0x7f3d4f7d811b in cp2k_run
+	at <path>/src/start/cp2k_runs.F:346
+#10  0x7f3d4f7d9b84 in __cp2k_runs_MOD_run_input
+	at <path>/src/start/cp2k_runs.F:969
+#9  0x7f18684c211b in cp2k_run
+	at <path>/src/start/cp2k_runs.F:346
+#10  0x7f18684c3b84 in __cp2k_runs_MOD_run_input
+	at <path>/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at <path>/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at <path>/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at <path>/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at <path>/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at <path>/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at <path>/src/start/cp2k.F:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 2 with PID 3012628 on node n2login5 exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

@@ -58,6 +58,9 @@ below are at Γ. `outputs/crash_fixed_only/` is CP2K with only the crash fixed.
 | Si, 2x2x2, small basis set, ADMM | no | 1.954 | 3.215 | 3.598 | 3.193 |
 | Si, 4x4x4 | no | 3.288 | 3.469 | 3.315 | 3.468 |
 | Si, 4x4x4 | yes | 3.396 | 3.670 | 3.396 | 3.670 |
+
+With the current CP2K master, MgO with the 4x4x4 mesh without Γ stops with a segmentation fault (`outputs/current_master/MgO_4x4x4_GW_HF_RI_RS/`, run on
+27 December 2026 on an AMD EPYC 7763; this build also has an unrelated correction of the constraints `G3X3` and `G4X6`, which MgO does not use).
 | hBN monolayer, 8x8 | no | 6.074 | 8.039 | 6.074 | 8.039 |
 | hBN monolayer, 8x8 | yes | 6.074 | 8.169 | 6.075 | 8.169 |
 
